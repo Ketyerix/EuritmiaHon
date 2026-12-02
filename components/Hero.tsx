@@ -2,7 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { Play, ArrowRight } from 'lucide-react';
 import { GALLERY_YEARS } from '../constants';
 
-const CAROUSEL_ITEMS = [
+interface CarouselItem {
+  type: 'image' | 'video' | 'text';
+  alt: string;
+  src?: string;
+  link?: string;
+  target?: string;
+  imgClass?: string;
+  hint?: string;
+  title?: string;
+  subtitle?: string;
+  bgClass?: string;
+}
+
+const CAROUSEL_ITEMS: CarouselItem[] = [
+  {
+    type: 'text',
+    subtitle: '2027-től újra indulnak',
+    title: 'BEVEZETŐ\nEURITMIAKURZUSOK',
+    target: '#kepzesek',
+    bgClass: 'bg-gradient-to-br from-earthDark to-earth text-white',
+    alt: 'Bevezető Euritmiakurzusok 2027'
+  },
   {
     type: 'video',
     src: 'https://img.youtube.com/vi/tCd8QuSBrPw/maxresdefault.jpg',
@@ -19,20 +40,6 @@ const CAROUSEL_ITEMS = [
   },
   {
     type: 'image',
-    src: '/programs/EURITMIA_VIZSGAELOADAS_2026_JAM.jpg',
-    target: '#programok',
-    alt: 'Vizsgaelőadás 2026 plakát',
-    imgClass: 'object-top',
-    hint: 'Részletek'
-  },
-  {
-    type: 'video',
-    src: 'https://img.youtube.com/vi/lnyp7EVfUGg/maxresdefault.jpg',
-    link: 'https://www.youtube.com/watch?v=lnyp7EVfUGg',
-    alt: 'Euritmia videó'
-  },
-  {
-    type: 'image',
     src: GALLERY_YEARS.find(y => y.id === '2025')?.coverImage || '/gallery/2025/DSC03954.jpg',
     target: '#gallery',
     alt: 'Galéria',
@@ -40,18 +47,9 @@ const CAROUSEL_ITEMS = [
   },
   {
     type: 'text',
-    title: 'AZ EURITMIA\nÜNNEPE',
-    subtitle: 'művészeti találkozó október 5.-én',
-    target: '#programok',
-    bgClass: 'bg-gradient-to-br from-earthDark to-earth text-white',
-    alt: 'Programok'
-  },
-
-  {
-    type: 'text',
     title: 'Támogassa társaságunkat\nadója 1%-val',
     target: '#supporters',
-    bgClass: 'bg-gradient-to-br from-earthDark to-earth text-white',
+    bgClass: 'bg-gradient-to-br from-charcoal to-stone-700 text-white',
     alt: '1% Támogatás'
   },
 ];

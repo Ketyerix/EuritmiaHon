@@ -374,9 +374,11 @@ export const GALLERY_YEARS: GalleryYear[] = [
     coverImage: '/gallery/2026/ArtemiszCover.jpg',
     fullGallery: [
       '/gallery/2026/ArtemiszCover.jpg',
+      'https://img.youtube.com/vi/lnyp7EVfUGg/maxresdefault.jpg',
     ],
     videoLinks: {
-      '/gallery/2026/ArtemiszCover.jpg': 'https://www.youtube.com/watch?v=tCd8QuSBrPw'
+      '/gallery/2026/ArtemiszCover.jpg': 'https://www.youtube.com/watch?v=tCd8QuSBrPw',
+      'https://img.youtube.com/vi/lnyp7EVfUGg/maxresdefault.jpg': 'https://www.youtube.com/watch?v=lnyp7EVfUGg',
     }
   },
   {
